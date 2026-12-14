@@ -2,7 +2,7 @@
 
 GameZone is an online mini games platform built with **PHP**, **MySQL**, **JavaScript** and **Python**. Players register, play three classic games, earn points that the server works out, climb the ranks from Noob to Legend, unlock achievements and compete on a leaderboard. An admin manages the users, the games, the achievements and the announcements shown on the dashboard.
 
-![GameZone home page](screenshots/home.png)
+![GameZone home page](screenshots/home.png
 
 ## Features
 
