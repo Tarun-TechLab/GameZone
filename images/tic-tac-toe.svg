@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="Tic-Tac-Toe">
+  <g stroke="#22d3ee" stroke-width="4" stroke-linecap="round" opacity=".85">
+    <path d="M125 32v116M195 32v116M100 71h120M100 109h120"/>
+  </g>
+  <g stroke="#22d3ee" stroke-width="7" stroke-linecap="round">
+    <path d="M106 42 L119 61M119 42 L106 61"/>
+    <path d="M176 80 L189 99M189 80 L176 99"/>
+    <path d="M106 118 L119 137M119 118 L106 137"/>
+  </g>
+  <g fill="none" stroke="#f0abfc" stroke-width="6">
+    <circle cx="160" cy="51" r="11"/><circle cx="230" cy="51" r="11"/><circle cx="160" cy="128" r="11"/>
+  </g>
+  <path d="M100 42 L226 137" stroke="#ffd166" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+</svg>

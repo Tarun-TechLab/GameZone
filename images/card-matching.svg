@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="Card Matching">
+  <g stroke-width="2.5">
+    <rect x="72" y="28" width="38" height="52" rx="7" fill="#1d2336" stroke="#f0abfc"/>
+    <rect x="118" y="28" width="38" height="52" rx="7" fill="#f0abfc" fill-opacity=".14" stroke="#f0abfc"/>
+    <rect x="164" y="28" width="38" height="52" rx="7" fill="#1d2336" stroke="#f0abfc" opacity=".6"/>
+    <rect x="210" y="28" width="38" height="52" rx="7" fill="#f0abfc" fill-opacity=".14" stroke="#f0abfc"/>
+    <rect x="72" y="96" width="38" height="52" rx="7" fill="#1d2336" stroke="#f0abfc" opacity=".6"/>
+    <rect x="118" y="96" width="38" height="52" rx="7" fill="#1d2336" stroke="#f0abfc" opacity=".6"/>
+    <rect x="164" y="96" width="38" height="52" rx="7" fill="#22d3ee" fill-opacity=".14" stroke="#22d3ee"/>
+    <rect x="210" y="96" width="38" height="52" rx="7" fill="#1d2336" stroke="#f0abfc" opacity=".6"/>
+  </g>
+  <g font-family="Segoe UI, sans-serif" font-size="22" text-anchor="middle">
+    <text x="137" y="62" fill="#ffd166">★</text>
+    <text x="229" y="62" fill="#ffd166">★</text>
+    <text x="183" y="130" fill="#22d3ee">◆</text>
+  </g>
+</svg>

@@ -1,0 +1,1180 @@
+/* GameZone stylesheet
+   1. Colours      2. Base           3. Navbar and footer
+   4. Buttons, messages, forms, tabs, tables
+   5. Home page    6. Dashboard and profile
+   7. Game pages   8. Admin          9. Small screens */
+
+/* 1. Colours ------------------------------------------------------------ */
+:root {
+    --bg: #07080f;
+    --surface: #10131f;
+    --surface-2: #161a2a;
+    --border: #222a3f;
+    --text: #e8eefa;
+    --muted: #9fb0c9;
+    --cyan: #22d3ee;
+    --purple: #a855f7;
+    --pink: #f0abfc;
+    --green: #39ff8a;
+    --amber: #ffd166;
+    --red: #ff5d73;
+    --radius: 14px;
+}
+
+/* 2. Base --------------------------------------------------------------- */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--bg);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(ellipse 1000px 520px at 50% -140px, #13223d, rgba(7, 8, 15, 0)) no-repeat;
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+a {
+    color: var(--cyan);
+}
+
+h1, h2, h3 {
+    line-height: 1.2;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 20px 48px;
+    flex: 1;
+}
+
+.page-title {
+    margin: 0 0 18px;
+    font-size: 2rem;
+}
+
+.section-title {
+    margin: 36px 0 14px;
+    font-size: 1.35rem;
+}
+
+.welcome {
+    margin: 0 0 4px;
+    color: var(--muted);
+}
+
+.muted {
+    color: var(--muted);
+    font-weight: normal;
+}
+
+.label {
+    display: block;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.big-number {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.empty {
+    padding: 28px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+code, pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.9rem;
+}
+
+pre {
+    margin: 0;
+    white-space: pre-wrap;
+    color: var(--red);
+}
+
+/* 3. Navbar and footer -------------------------------------------------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 28px;
+    background: rgba(7, 8, 15, 0.92);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.menu a:not(.btn) {
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.menu a:not(.btn):hover {
+    color: var(--text);
+    background: var(--surface-2);
+}
+
+.menu a.active {
+    color: var(--cyan);
+    background: rgba(34, 211, 238, 0.1);
+}
+
+.menu .btn {
+    margin-left: 6px;
+}
+
+.footer {
+    padding: 18px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+}
+
+/* 4. Buttons ------------------------------------------------------------ */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 1px solid var(--cyan);
+    border-radius: 10px;
+    background: var(--cyan);
+    color: #04121a;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    filter: brightness(1.1);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.btn-outline:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.btn-danger {
+    background: transparent;
+    color: var(--red);
+    border-color: rgba(255, 93, 115, 0.5);
+}
+
+.btn-danger:hover {
+    background: rgba(255, 93, 115, 0.12);
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    border-radius: 8px;
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 18px;
+}
+
+/* Messages */
+.alert {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid;
+}
+
+.alert ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.alert-success {
+    color: var(--green);
+    background: rgba(57, 255, 138, 0.08);
+    border-color: rgba(57, 255, 138, 0.35);
+}
+
+.alert-error {
+    color: #ffb3bf;
+    background: rgba(255, 93, 115, 0.1);
+    border-color: rgba(255, 93, 115, 0.4);
+}
+
+/* Forms */
+.form-card {
+    width: 100%;
+    max-width: 440px;
+    margin: 20px auto;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.form-card h1,
+.form-card h2 {
+    margin-top: 0;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.form-row .form-card {
+    max-width: none;
+    margin: 0;
+}
+
+label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--text);
+    font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+input:disabled {
+    color: var(--muted);
+}
+
+small {
+    color: var(--muted);
+}
+
+/* Password box with the eye button inside it */
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 48px;
+}
+
+.show-password {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.show-password:hover {
+    background: var(--surface);
+}
+
+.form-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.danger-card {
+    border-color: rgba(255, 93, 115, 0.45);
+}
+
+.danger-card .muted {
+    margin-top: 0;
+    font-size: 0.95rem;
+}
+
+.form-switch {
+    margin-bottom: 0;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 22px;
+    padding: 5px;
+    width: fit-content;
+    max-width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.tabs a {
+    padding: 8px 16px;
+    border-radius: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.tabs a:hover {
+    color: var(--text);
+}
+
+.tabs a.active {
+    background: var(--cyan);
+    color: #04121a;
+}
+
+/* Tables */
+.table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border);
+}
+
+.table th {
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+.table .right {
+    text-align: right;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.scroll-x {
+    overflow-x: auto;
+}
+
+.table-image {
+    width: 80px;
+    display: block;
+    border-radius: 8px;
+    background: var(--surface-2);
+}
+
+.icon-cell {
+    font-size: 1.5rem;
+}
+
+/* Small labels */
+.pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+.pill-on {
+    color: var(--green);
+    border-color: rgba(57, 255, 138, 0.4);
+}
+
+.pill-off {
+    color: var(--red);
+    border-color: rgba(255, 93, 115, 0.4);
+}
+
+.pill-admin {
+    color: var(--amber);
+    border-color: rgba(255, 209, 102, 0.4);
+}
+
+.rank-badge {
+    --rank-color: var(--cyan);
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--rank-color);
+    color: var(--rank-color);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* 5. Home page ---------------------------------------------------------- */
+.hero {
+    padding: 56px 0 24px;
+    text-align: center;
+}
+
+.hero h1 {
+    margin: 0 0 14px;
+    font-size: 3rem;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 560px;
+    margin: 0 auto 26px;
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.rank-ladder {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.rank-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* 6. Dashboard and profile ---------------------------------------------- */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.game-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+}
+
+.game-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+}
+
+.game-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 16px 18px 18px;
+}
+
+.game-card h3 {
+    margin: 0 0 6px;
+}
+
+.game-card p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    flex: 1;
+}
+
+.game-card .btn {
+    align-self: flex-start;
+}
+
+.game-card-link:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 0 24px -8px rgba(34, 211, 238, 0.5);
+}
+
+.rank-box {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    align-items: center;
+    gap: 36px;
+    margin-top: 28px;
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.rank-box .label {
+    margin-bottom: 6px;
+}
+
+/* Daily bonus (right side of the rank box) */
+.bonus {
+    text-align: center;
+}
+
+.bonus-done {
+    display: block;
+    color: var(--green);
+    font-weight: 700;
+}
+
+/* Players you follow */
+.follow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+}
+
+.follow-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.follow-card:hover {
+    border-color: var(--cyan);
+}
+
+.follow-name {
+    margin-right: 6px;
+    font-weight: 700;
+}
+
+.follow-card .rank-badge {
+    padding: 1px 10px;
+    font-size: 0.8rem;
+}
+
+.follow-points {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.progress {
+    height: 10px;
+    margin-top: 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+}
+
+.progress div {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--cyan), var(--purple));
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 20px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 84px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    color: #04121a;
+    font-size: 2.2rem;
+    font-weight: 800;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-info h2 {
+    margin: 0 0 4px;
+}
+
+.profile-info p {
+    margin: 2px 0;
+}
+
+.profile-info .btn,
+.profile-info form {
+    margin-top: 10px;
+}
+
+.bio {
+    margin: 8px 0 !important;
+    font-style: italic;
+}
+
+.avatar.avatar-small {
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+}
+
+.profile-rank {
+    text-align: center;
+}
+
+.profile-rank .big-number {
+    margin-top: 8px;
+}
+
+.game-heading {
+    margin: 22px 0 10px;
+    color: var(--muted);
+    font-size: 1rem;
+}
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.achievement {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid rgba(255, 209, 102, 0.45);
+    border-radius: 12px;
+}
+
+.achievement-icon {
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.achievement p {
+    margin: 2px 0 4px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.achievement small {
+    color: var(--amber);
+}
+
+.achievement.locked {
+    border-color: var(--border);
+    opacity: 0.55;
+}
+
+.achievement.locked .achievement-icon {
+    filter: grayscale(1);
+}
+
+.achievement.locked small {
+    color: var(--muted);
+}
+
+/* Announcements on the dashboard */
+.announcement {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 12px;
+    padding: 14px 18px;
+    background: linear-gradient(90deg, rgba(168, 85, 247, 0.16), rgba(34, 211, 238, 0.05));
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    border-radius: var(--radius);
+}
+
+.announcement-icon {
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.announcement p {
+    margin: 4px 0 0;
+}
+
+.announcement + .welcome {
+    margin-top: 22px;
+}
+
+/* Leaderboard */
+.player-link {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.player-link:hover {
+    color: var(--cyan);
+    text-decoration: underline;
+}
+
+.leaderboard .position {
+    width: 60px;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.leaderboard tr.me td {
+    background: rgba(34, 211, 238, 0.08);
+}
+
+/* 7. Game pages --------------------------------------------------------- */
+.game-page .page-title {
+    margin-bottom: 4px;
+}
+
+.game-page > .muted {
+    margin: 0 0 22px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: var(--cyan);
+}
+
+/* Board on the left, controls and result on the right */
+.game-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 28px;
+    align-items: start;
+}
+
+.game-side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.side-card {
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.side-card label {
+    margin-top: 0;
+}
+
+.side-card .btn {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.counters {
+    display: flex;
+    gap: 36px;
+}
+
+.counters strong {
+    font-size: 1.6rem;
+}
+
+.game-status {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.game-note {
+    margin: 0;
+    color: var(--amber);
+    font-size: 0.95rem;
+}
+
+.game-note:empty {
+    display: none;
+}
+
+.result-box {
+    padding: 16px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--cyan);
+    border-radius: var(--radius);
+}
+
+.result-box p {
+    margin: 4px 0;
+}
+
+.result-points {
+    color: var(--cyan);
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+.result-rank {
+    color: var(--purple);
+    font-weight: 700;
+}
+
+.result-achievement {
+    color: var(--amber);
+    font-weight: 700;
+}
+
+.result-error {
+    color: var(--red);
+}
+
+/* Tic-Tac-Toe */
+.ttt-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 390px;
+    margin: 0 auto;
+}
+
+.ttt-cell {
+    aspect-ratio: 1;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 3rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.ttt-cell:hover {
+    border-color: var(--cyan);
+}
+
+.ttt-cell.x {
+    color: var(--cyan);
+}
+
+.ttt-cell.o {
+    color: var(--pink);
+}
+
+.ttt-cell.old {
+    opacity: 0.35;
+}
+
+.ttt-cell.win {
+    border-color: var(--green);
+    background: rgba(57, 255, 138, 0.1);
+}
+
+/* Number Guessing */
+.guess-box {
+    padding: 28px 24px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.guess-range {
+    margin-top: 0;
+    font-size: 1.1rem;
+}
+
+.guess-box .game-status {
+    margin: 18px 0 6px;
+}
+
+.guess-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.guess-form input {
+    width: 160px;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.previous-guesses {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 32px;
+}
+
+.chip {
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    font-weight: 700;
+}
+
+.chip.low {
+    color: var(--amber);
+}
+
+.chip.high {
+    color: var(--pink);
+}
+
+.chip.correct {
+    color: var(--green);
+    border-color: var(--green);
+}
+
+.chip.wrong {
+    color: var(--red);
+}
+
+/* Card Matching */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.memory-card {
+    aspect-ratio: 1;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1d2336, #161a2a);
+    font-size: 2.3rem;
+    cursor: pointer;
+}
+
+.memory-card:hover {
+    border-color: var(--purple);
+}
+
+.memory-card.open {
+    background: var(--surface-2);
+    border-color: var(--purple);
+}
+
+.memory-card.matched {
+    border-color: var(--green);
+    background: rgba(57, 255, 138, 0.08);
+    cursor: default;
+}
+
+/* 8. Admin -------------------------------------------------------------- */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.achievement-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 3fr;
+    gap: 0 16px;
+}
+
+.achievement-form .wide {
+    grid-column: 1 / -1;
+}
+
+.form-buttons {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+/* 9. Small screens ------------------------------------------------------ */
+@media (max-width: 900px) {
+    .game-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .rank-ladder,
+    .stat-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .form-row,
+    .rank-box,
+    .achievement-form,
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .rank-box {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 560px) {
+    .navbar {
+        padding: 12px 16px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .game-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .memory-card {
+        font-size: 1.8rem;
+    }
+}
